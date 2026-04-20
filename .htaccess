@@ -1,0 +1,41 @@
+# SocialBoost Pro — .htaccess
+Options -Indexes
+Options -ExecCGI
+
+# Prevent direct access to PHP config
+<Files "config.php">
+  Order Allow,Deny
+  Deny from all
+</Files>
+
+# Block access to admin guard
+<Files "_guard.php">
+  Order Allow,Deny
+  Deny from all
+</Files>
+
+# Block uploads directory direct script execution
+<Directory "uploads">
+  php_flag engine off
+</Directory>
+
+# Anti-cache headers for all PHP files
+<FilesMatch "\.php$">
+  Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  Header set Pragma "no-cache"
+  Header set Expires "Thu, 01 Jan 1970 00:00:00 GMT"
+</FilesMatch>
+
+# Security headers
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Protect sensitive files
+<FilesMatch "\.(sql|env|log|htpasswd)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Custom 404
+ErrorDocument 404 /auth.php
